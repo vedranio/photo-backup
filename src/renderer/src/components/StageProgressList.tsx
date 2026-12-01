@@ -21,14 +21,39 @@ function Ticks({ percent, current }: { percent: number; current: boolean }): Rea
   )
 }
 
-/** Each stage of the backup and its % completed. */
+type StageState = 'done' | 'current' | 'failed' | 'pending'
+
+const STATUS_TEXT: Partial<Record<StageState, string>> = {
+  done: 'Completed',
+  failed: 'Failed',
+  pending: 'Not started'
+}
+
+function stageState(
+  index: number,
+  currentIndex: number,
+  percent: number,
+  failed: boolean
+): StageState {
+  if (currentIndex === -1) return percent === 0 ? 'pending' : 'done'
+  if (index < currentIndex) return 'done'
+  if (index > currentIndex) return 'pending'
+  return failed ? 'failed' : 'current'
+}
+
+/**
+ * Each stage of the backup and its % completed. When the backup has failed, each stage is
+ * also marked completed, failed or not started (the failed one is the run's current stage).
+ */
 export function StageProgressList({ snapshot }: { snapshot: BackupSnapshot }): React.JSX.Element {
+  const failed = snapshot.status === 'failed'
+  const currentIndex = snapshot.stages.findIndex((s) => s.id === snapshot.currentStage)
   return (
-    <ol className="stage-rows">
-      {snapshot.stages.map((stage) => {
-        const current = stage.id === snapshot.currentStage
+    <ol className={`stage-rows${failed ? ' with-status' : ''}`}>
+      {snapshot.stages.map((stage, index) => {
+        const current = index === currentIndex
+        const state = stageState(index, currentIndex, stage.percent, failed)
         const labelId = `stage-${stage.id}`
-        const state = current ? 'current' : stage.percent === 0 ? 'pending' : 'done'
         return (
           <li
             key={stage.id}
@@ -47,7 +72,11 @@ export function StageProgressList({ snapshot }: { snapshot: BackupSnapshot }): R
             >
               <Ticks percent={stage.percent} current={current} />
             </span>
-            <span className="stage-pct">{stage.percent}</span>
+            {failed ? (
+              <span className="stage-status">{STATUS_TEXT[state]}</span>
+            ) : (
+              <span className="stage-pct">{stage.percent}</span>
+            )}
           </li>
         )
       })}

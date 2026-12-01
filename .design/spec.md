@@ -148,6 +148,8 @@ Actions:
 Information:
 
 - Error details
+- Progress indicator with status recorded against each one
+  - Reuse the UI we use for progress, but show the status of each step against the step
 
 Actions:
 

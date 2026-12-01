@@ -504,6 +504,22 @@ select[aria-invalid='true'] {
   background: var(--red);
 }
 
+.stage-rows.with-status .stage-row {
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 2fr) 104px;
+}
+
+.stage-row.failed {
+  color: var(--red);
+}
+
+.stage-status {
+  font: 500 11px var(--caps);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+}
+
 .stage-pct {
   font-size: 15px;
   text-align: right;
