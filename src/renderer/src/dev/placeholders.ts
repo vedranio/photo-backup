@@ -86,7 +86,8 @@ export function placeholderSnapshot(state: StateId): BackupSnapshot {
           { id: 'download', percent: 100 },
           { id: 'local', percent: 100 },
           { id: 'compress', percent: 100 },
-          { id: 'upload', percent: 37 }
+          { id: 'upload', percent: 37 },
+          { id: 'cleanup', percent: 0 }
         ],
         currentStage: 'upload',
         error:

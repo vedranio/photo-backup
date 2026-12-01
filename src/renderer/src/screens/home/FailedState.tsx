@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router'
 import type { BackupSnapshot } from '@shared/api'
 import { useAppState } from '../../AppState'
 import { ROUTES } from '../../design'
+import { StageProgressList } from '../../components/StageProgressList'
 import { MonthHeader } from './MonthHeader'
 
 /** Home › Backup failed (st_vublspne). */
@@ -19,6 +20,12 @@ export function FailedState({ snapshot }: { snapshot: BackupSnapshot }): React.J
         </p>
         <p className="error-message">{snapshot.error}</p>
       </div>
+      {/* Steps: completed, failed or not started */}
+      {snapshot.stages.length > 0 && (
+        <section className="progress" aria-label="Steps">
+          <StageProgressList snapshot={snapshot} />
+        </section>
+      )}
       <div className="screen-actions">
         {/* Retry (cta_zd7xrpav, primary) → Home › Backup in progress */}
         <button
